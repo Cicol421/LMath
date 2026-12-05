@@ -1,0 +1,337 @@
+#pragma once
+
+#include "lmath.hpp"
+
+#include <cmath>
+#include <limits>
+#include <numbers>
+
+namespace lcc
+{
+  namespace constants
+  {
+    const constexpr float pi = static_cast<float>(std::numbers::pi);
+    const constexpr float e = static_cast<float>(std::numbers::e);
+  }
+  
+#ifdef _ELIBCXX_POW
+  int pow (int p1, int p2)
+  {
+    if (p1 == 0 && p2 == 0)
+      return std::numeric_limits<int>::quiet_NaN ();
+    if (p1 == 0)
+      return 0;
+    if (p2 == 0)
+      return 1;
+    if (p1 == 1)
+      return 1;
+    if (p2 == 1)
+      return p1;
+
+    return static_cast<int>(std::pow (p1, p2));
+  }
+
+  unsigned int pow (unsigned int p1, unsigned int p2)
+  {
+    if (p1 == 0 && p2 == 0)
+      return std::numeric_limits<unsigned int>::quiet_NaN ();
+    if (p1 == 0)
+      return 0;
+    if (p2 == 0)
+      return 1;
+    if (p1 == 1)
+      return 1;
+    if (p2 == 1)
+      return p1;
+
+    return static_cast<unsigned int>(std::pow (p1, p2));
+  }
+
+  float pow (float p1, float p2)
+  {
+    if (p1 == 0 && p2 == 0)
+      return std::numeric_limits<float>::quiet_NaN ();
+    if (p1 == 0)
+      return 0;
+    if (p2 == 0)
+      return 1;
+    if (p1 == 1)
+      return 1;
+    if (p2 == 1)
+      return p1;
+
+    return std::pow (p1, p2);
+  }
+#endif
+
+#ifdef _ELIBCXX_ROOT2
+  float root2 (int p1)
+  {
+    if (p1 == 0)
+      return 0;
+    if (p1 == 1)
+      return 1;
+    if (p1 < 1)
+      return std::numeric_limits<float>::quiet_NaN ();
+
+    return pow (static_cast<float>(p1), 0.5f);
+  }
+
+  float root2 (unsigned int p1)
+  {
+    if (p1 == 0)
+      return 0;
+    if (p1 == 1)
+      return 1;
+    if (p1 < 1)
+      return std::numeric_limits<float>::quiet_NaN ();
+
+    return pow (static_cast<float>(p1), 0.5f);
+  }
+
+  float root2 (float p1)
+  {
+    if (p1 == 0)
+      return 0;
+    if (p1 == 1)
+      return 1;
+    if (p1 < 1)
+      return std::numeric_limits<float>::quiet_NaN ();
+
+    return pow (p1, 0.5f);
+  }
+#endif
+
+#ifdef _ELIBCXX_ROOT3
+  float root3 (int p1)
+  {
+    if (p1 == 0)
+      return 0;
+    if (p1 == 1)
+      return 1;
+
+    return pow (static_cast<float>(p1), 1.0f / 3.0f);
+  }
+
+  float root3 (unsigned int p1)
+  {
+    if (p1 == 0)
+      return 0;
+    if (p1 == 1)
+      return 1;
+
+    return pow (static_cast<float>(p1), 1.0f / 3.0f);
+  }
+
+  float root3 (float p1)
+  {
+    if (p1 == 0)
+      return 0;
+    if (p1 == 1)
+      return 1;
+
+    return pow (p1, 1.0f / 3.0f);
+  }
+#endif
+
+  namespace geometry
+  {
+#ifdef _ELIBCXX_SQUARE_AREA
+    unsigned int square_area (int p1)
+    {
+      if (p1 == 0)
+        return 0;
+      if (p1 == 1)
+        return 1;
+
+      return static_cast<unsigned int>(p1 * p1);
+    }
+
+    unsigned int square_area (unsigned int p1)
+    {
+      if (p1 == 0)
+        return 0;
+      if (p1 == 1)
+        return 1;
+
+      return p1 * p1;
+    }
+
+    float square_area (float p1)
+    {
+      if (p1 == 0)
+        return 0;
+      if (p1 == 1)
+        return 1;
+
+      return p1 * p1;
+    }
+#endif
+#ifdef _ELIBCXX_SQUARE_PERIM
+    int square_perim (int p1)
+    {
+      if (p1 == 0)
+        return 0;
+
+      return 4 * p1;
+    }
+
+    unsigned int square_perim (unsigned int p1)
+    {
+      if (p1 == 0)
+        return 0;
+
+      return 4 * p1;
+    }
+
+    float square_perim (float p1)
+    {
+      if (p1 == 0)
+        return 0;
+
+      return 4 * p1;
+    }
+#endif
+
+#ifdef _ELIBCXX_TRIANGLE_AREA
+    float triangle_area (int pLarge, int pHeight)
+    {
+      if (pLarge == 0 || pHeight == 0)
+        return 0;
+
+      return static_cast<float>(pLarge * pHeight) / 2.0f;
+    }
+
+    float triangle_area (unsigned int pLarge, unsigned int pHeight)
+    {
+      if (pLarge == 0 || pHeight == 0)
+        return 0;
+
+      return static_cast<float>(pLarge * pHeight) / 2.0f;
+    }
+
+    float triangle_area (float pLarge, float pHeight)
+    {
+      if (pLarge == 0 || pHeight == 0)
+        return 0;
+
+      return pLarge * pHeight / 2.0f;
+    }
+#endif
+#ifdef _ELIBCXX_TRIANGLE_PERIM
+    int triangle_perim (int p1, int p2, int p3)
+    {
+      return p1 + p2 + p3;
+    }
+
+    unsigned int triangle_perim (unsigned int p1, unsigned int p2, unsigned int p3)
+    {
+      return p1 + p2 + p3;
+    }
+
+    float triangle_perim (float p1, float p2, float p3)
+    {
+      return p1 + p2 + p3;
+    }
+#endif
+
+#ifdef _ELIBCXX_REG_POLIGON_AREA
+    int rpoligon_area (int pApothem, int pPerimeter)
+    {
+      if (pApothem == 0 || pPerimeter == 0)
+        return 0;
+
+      return pApothem * pPerimeter / 2;
+    }
+
+    unsigned int rpoligon_area (unsigned int pApothem, unsigned int pPerimeter)
+    {
+      if (pApothem == 0 || pPerimeter == 0)
+        return 0;
+
+      return pApothem * pPerimeter / 2;
+    }
+
+    float rpoligon_area (float pApothem, float pPerimeter)
+    {
+      if (pApothem == 0 || pPerimeter == 0)
+        return 0;
+
+      return pApothem * pPerimeter / 2.0f;
+    }
+#endif
+#ifdef _ELIBCXX_REG_POLIGON_PERIM
+    int rpoligon_perim (int pSidesNum, int pSideSize)
+    {
+      return pSideSize * pSidesNum;
+    }
+
+    unsigned int rpoligon_perim (unsigned int pSidesNum, unsigned int pSideSize)
+    {
+      return pSideSize * pSidesNum;
+    }
+
+    float rpoligon_perim (float pSidesNum, float pSideSize)
+    {
+      return pSideSize * pSidesNum;
+    }
+#endif
+
+#ifdef _ELIBCXX_CIRCLE_AREA
+    float circle_area (int pRadius)
+    {
+      if (pRadius == 0)
+        return 0;
+      if (pRadius == 1)
+        return lcc::constants::pi;
+
+      return static_cast<float>(pRadius) * lcc::constants::pi;
+    }
+
+    float circle_area (unsigned int pRadius)
+    {
+      if (pRadius == 0)
+        return 0;
+      if (pRadius == 1)
+        return lcc::constants::pi;
+
+      return static_cast<float>(pRadius) * lcc::constants::pi;
+    }
+
+    float circle_area (float pRadius)
+    {
+      if (pRadius == 0)
+        return 0;
+      if (pRadius == 1)
+        return lcc::constants::pi;
+
+      return pRadius * lcc::constants::pi;
+    }
+#endif
+#ifdef _ELIBCXX_CIRCLE_PERIM
+    float circle_perim (int pRadius)
+    {
+      if (pRadius == 0)
+        return 0;
+
+      return 2 * static_cast<float>(pRadius) * lcc::constants::pi;
+    }
+
+    float circle_perim (unsigned int pRadius)
+    {
+      if (pRadius == 0)
+        return 0;
+
+      return 2.0f * static_cast<float>(pRadius) * lcc::constants::pi;
+    }
+    
+    float circle_perim (float pRadius)
+    {
+      if (pRadius == 0)
+        return 0;
+
+      return 2 * pRadius * lcc::constants::pi;
+    }
+#endif
+  }
+}

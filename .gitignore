@@ -1,0 +1,7 @@
+*.exe
+*.txt
+!CMakeLists.txt
+
+build/
+.vscode/
+/src/lmath.cpp
