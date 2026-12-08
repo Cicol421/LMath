@@ -2,6 +2,7 @@
 
 #include "lmath.hpp"
 
+#include <cassert>
 #include <cmath>
 #include <limits>
 #include <numbers>
@@ -134,62 +135,76 @@ namespace lcc
   }
 #endif
 
+#ifdef _ELIBCXX_FACTORIAL
+  unsigned int factorial(unsigned int p1){
+    if(p1 == 0 || p1 == 1) return 1;
+    
+    unsigned int add = p1;
+    for(unsigned int it = p1 - 1; it > 1; --it)
+    {
+      add *= it;
+    }
+
+    return add;
+  }
+#endif
+
   namespace geometry
   {
 #ifdef _ELIBCXX_SQUARE_AREA
-    unsigned int square_area (int p1)
+    int square_area (int pSide)
     {
-      if (p1 == 0)
+      if (pSide == 0)
         return 0;
-      if (p1 == 1)
+      if (pSide == 1)
         return 1;
 
-      return static_cast<unsigned int>(p1 * p1);
+      return pSide * pSide;
     }
 
-    unsigned int square_area (unsigned int p1)
+    unsigned int square_area (unsigned int pSide)
     {
-      if (p1 == 0)
+      if (pSide == 0)
         return 0;
-      if (p1 == 1)
+      if (pSide == 1)
         return 1;
 
-      return p1 * p1;
+      return pSide * pSide;
     }
 
-    float square_area (float p1)
+    float square_area (float pSide)
     {
-      if (p1 == 0)
+      if (pSide == 0)
         return 0;
-      if (p1 == 1)
+      if (pSide == 1)
         return 1;
 
-      return p1 * p1;
+      return pSide * pSide;
     }
 #endif
 #ifdef _ELIBCXX_SQUARE_PERIM
-    int square_perim (int p1)
+    int square_perim (int pSide)
     {
-      if (p1 == 0)
+      if (pSide == 0)
         return 0;
 
-      return 4 * p1;
+      return 4 * pSide;
     }
 
-    unsigned int square_perim (unsigned int p1)
+    unsigned int square_perim (unsigned int pSide)
     {
-      if (p1 == 0)
+      if (pSide == 0)
         return 0;
 
-      return 4 * p1;
+      return 4 * pSide;
     }
 
-    float square_perim (float p1)
+    float square_perim (float pSide)
     {
-      if (p1 == 0)
+      if (pSide == 0)
         return 0;
 
-      return 4 * p1;
+      return 4 * pSide;
     }
 #endif
 
@@ -331,6 +346,230 @@ namespace lcc
         return 0;
 
       return 2 * pRadius * lcc::constants::pi;
+    }
+#endif
+  }
+
+  namespace trigonometry
+  {
+#ifdef _ELIBCXX_SIN
+    inline float sin (int pAngle)
+    {
+      assert (pAngle <= 360 && pAngle >= 0);
+
+      return static_cast<float>(std::sin (pAngle * std::numbers::pi / 180.0));
+    }
+
+    inline float sin (float pAngle)
+    {
+      assert (pAngle <= 360 && pAngle >= 0);
+
+      return static_cast<float>(std::sin (pAngle * std::numbers::pi / 180.0));
+    }
+
+    inline double sin (double pAngle)
+    {
+      assert (pAngle <= 360 && pAngle >= 0);
+
+      return std::sin (pAngle * std::numbers::pi / 180.0);
+    }
+#endif
+#ifdef _ELIBCXX_COS
+    inline float cos (int pAngle)
+    {
+      assert (pAngle <= 360 && pAngle >= 0);
+
+      return static_cast<float>(std::cos (pAngle * std::numbers::pi / 180.0));
+    }
+
+    inline float cos (float pAngle)
+    {
+      assert (pAngle <= 360 && pAngle >= 0);
+
+      return static_cast<float>(std::cos (pAngle * std::numbers::pi / 180.0));
+    }
+
+    inline double cos (double pAngle)
+    {
+      assert (pAngle <= 360 && pAngle >= 0);
+
+      return std::cos (pAngle * std::numbers::pi / 180.0);
+    }
+#endif
+#ifdef _ELIBCXX_TAN
+    inline float tan (int pAngle)
+    {
+      assert (pAngle <= 360 && pAngle >= 0);
+
+      return static_cast<float>(std::tan (pAngle * std::numbers::pi / 180.0));
+    }
+
+    inline float tan (float pAngle)
+    {
+      assert (pAngle <= 360 && pAngle >= 0);
+
+      return static_cast<float>(std::tan (pAngle * std::numbers::pi / 180.0));
+    }
+
+    inline double tan (double pAngle)
+    {
+      assert (pAngle <= 360 && pAngle >= 0);
+
+      return std::tan (pAngle * std::numbers::pi / 180.0);
+    }
+#endif
+#ifdef _ELIBCXX_CSC
+    inline float csc (int pAngle)
+    {
+      assert (pAngle <= 360 && pAngle >= 0);
+
+      return static_cast<float>(1.0 / std::sin (pAngle * std::numbers::pi / 180.0));
+    }
+
+    inline float csc (float pAngle)
+    {
+      assert (pAngle <= 360 && pAngle >= 0);
+
+      return static_cast<float>(1.0 / std::sin (pAngle * std::numbers::pi / 180.0));
+    }
+
+    inline double csc (double pAngle)
+    {
+      assert (pAngle <= 360 && pAngle >= 0);
+
+      return 1.0 / std::sin (pAngle * std::numbers::pi / 180.0);
+    }
+#endif
+#ifdef _ELIBCXX_SEC
+    inline float sec (int pAngle)
+    {
+      assert (pAngle <= 360 && pAngle >= 0);
+
+      return static_cast<float>(1.0 / std::cos (pAngle * std::numbers::pi / 180.0));
+    }
+
+    inline float sec (float pAngle)
+    {
+      assert (pAngle <= 360 && pAngle >= 0);
+
+      return static_cast<float>(1.0 / std::cos (pAngle * std::numbers::pi / 180.0));
+    }
+
+    inline double sec (double pAngle)
+    {
+      assert (pAngle <= 360 && pAngle >= 0);
+
+      return 1.0 / std::cos (pAngle * std::numbers::pi / 180.0);
+    }
+#endif
+#ifdef _ELIBCXX_COT
+    inline float cot (int pAngle)
+    {
+      assert (pAngle <= 360 && pAngle >= 0);
+
+      return static_cast<float>(1.0 / std::tan (pAngle * std::numbers::pi / 180.0));
+    }
+
+    inline float cot (float pAngle)
+    {
+      assert (pAngle <= 360 && pAngle >= 0);
+
+      return static_cast<float>(1.0 / std::tan (pAngle * std::numbers::pi / 180.0));
+    }
+
+    inline double cot (double pAngle)
+    {
+      assert (pAngle <= 360 && pAngle >= 0);
+
+      return 1.0 / std::tan (pAngle * std::numbers::pi / 180.0);
+    }
+#endif
+#ifdef _ELIBCXX_ARCSIN
+    // Devuelve grados en [-90, 90]
+    inline float arcsin (float pRatio)
+    {
+      assert (pRatio <= 1.0f && pRatio >= -1.0f);
+
+      return static_cast<float>(std::asin (pRatio) * 180.0 / std::numbers::pi);
+    }
+
+    inline double arcsin (double pRatio)
+    {
+      assert (pRatio <= 1.0 && pRatio >= -1.0);
+
+      return std::asin (pRatio) * 180.0 / std::numbers::pi;
+    }
+#endif
+#ifdef _ELIBCXX_ARCCOS
+    // Devuelve grados en [0, 180]
+    inline float arccos (float pRatio)
+    {
+      assert (pRatio <= 1.0f && pRatio >= -1.0f);
+
+      return static_cast<float>(std::acos (pRatio) * 180.0 / std::numbers::pi);
+    }
+
+    inline double arccos (double pRatio)
+    {
+      assert (pRatio <= 1.0 && pRatio >= -1.0);
+
+      return std::acos (pRatio) * 180.0 / std::numbers::pi;
+    }
+#endif
+#ifdef _ELIBCXX_ARCTAN
+    // Devuelve grados en (-90, 90)
+    inline float arctan (float pRatio)
+    {
+      return static_cast<float>(std::atan (pRatio) * 180.0 / std::numbers::pi);
+    }
+
+    inline double arctan (double pRatio)
+    {
+      return std::atan (pRatio) * 180.0 / std::numbers::pi;
+    }
+#endif
+#ifdef _ELIBCXX_ARCCSC
+    // Dominio: |ratio| >= 1. Devuelve grados en [-90, 90], distinto de 0
+    inline float arccsc (float pRatio)
+    {
+      assert (pRatio >= 1.0f || pRatio <= -1.0f);
+
+      return static_cast<float>(std::asin (1.0 / pRatio) * 180.0 / std::numbers::pi);
+    }
+
+    inline double arccsc (double pRatio)
+    {
+      assert (pRatio >= 1.0 || pRatio <= -1.0);
+
+      return std::asin (1.0 / pRatio) * 180.0 / std::numbers::pi;
+    }
+#endif
+#ifdef _ELIBCXX_ARCSEC
+    // Dominio: |ratio| >= 1. Devuelve grados en [0, 180], distinto de 90
+    inline float arcsec (float pRatio)
+    {
+      assert (pRatio >= 1.0f || pRatio <= -1.0f);
+
+      return static_cast<float>(std::acos (1.0 / pRatio) * 180.0 / std::numbers::pi);
+    }
+
+    inline double arcsec (double pRatio)
+    {
+      assert (pRatio >= 1.0 || pRatio <= -1.0);
+
+      return std::acos (1.0 / pRatio) * 180.0 / std::numbers::pi;
+    }
+#endif
+#ifdef _ELIBCXX_ARCCOT
+    // Devuelve grados en (0, 180); atan2 evita la división por cero en 0
+    inline float arccot (float pRatio)
+    {
+      return static_cast<float>(std::atan2 (1.0, pRatio) * 180.0 / std::numbers::pi);
+    }
+
+    inline double arccot (double pRatio)
+    {
+      return std::atan2 (1.0, pRatio) * 180.0 / std::numbers::pi;
     }
 #endif
   }
